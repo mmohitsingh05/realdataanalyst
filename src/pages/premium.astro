@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import JobCard from '../components/JobCard.astro';
+import { SITE } from '../config';
+import { getAllJobs } from '../lib/jobs';
+
+const allJobs = await getAllJobs();
+const premiumJobs = allJobs.filter(j => j.kind === 'premium').slice(0, 3);
+
+const plans = [
+  {
+    name: 'Free Candidate',
+    price: '$0',
+    period: 'forever',
+    features: ['Unlimited job browsing', 'Standard search filters', 'Basic job alerts'],
+    cta: 'Get Started Free',
+    ctaHref: '/jobs?kind=normal',
+    isPopular: false,
+  },
+  {
+    name: 'Pro Candidate',
+    price: '$10',
+    period: 'per month',
+    features: ['Instant job alerts', 'Direct company contact access', 'Resume highlight badge', 'Salary insights dashboard'],
+    cta: 'Upgrade to Pro',
+    ctaHref: SITE.telegramProfile,
+    isPopular: true,
+  },
+];
+---
+
+<Base title="Premium Membership - Real Data Analyst">
+  <section class="py-20 hero-bg-accent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <AnimateOnScroll client:visible>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900">Elevate Your Career Trajectory</h1>
+      </AnimateOnScroll>
+      <AnimateOnScroll client:visible delay={0.1}>
+        <p class="text-slate-600 text-base">Get priority application visibility and direct recruitment insights.</p>
+      </AnimateOnScroll>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      {plans.map((plan, i) => (
+        <AnimateOnScroll client:visible delay={i * 0.15}>
+          <div class={`p-8 rounded-3xl border transition relative flex flex-col justify-between ${
+            plan.isPopular
+              ? 'bg-slate-900 text-white border-slate-800 shadow-2xl scale-105'
+              : 'bg-white text-slate-900 border-slate-200/80 shadow-sm'
+          }`}>
+            {plan.isPopular && (
+              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 bg-blue-600 text-white font-bold text-[10px] uppercase tracking-wider rounded-full shadow">
+                Most Popular
+              </span>
+            )}
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-xl font-bold">{plan.name}</h3>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="text-4xl font-black">{plan.price}</span>
+                  <span class={`text-xs ${plan.isPopular ? 'text-slate-400' : 'text-slate-500'}`}>/{plan.period}</span>
+                </div>
+              </div>
+              <ul class="space-y-3 text-sm pt-4 border-t border-slate-100/10">
+                {plan.features.map((feat) => (
+                  <li class="flex items-center gap-3">
+                    <svg class={`w-4 h-4 shrink-0 ${plan.isPopular ? 'text-blue-400' : 'text-blue-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href={plan.ctaHref}
+              target={plan.isPopular ? '_blank' : undefined}
+              rel={plan.isPopular ? 'nofollow noopener noreferrer' : undefined}
+              class={`block w-full mt-8 py-3.5 rounded-full font-bold text-sm transition shadow text-center ${
+                plan.isPopular
+                  ? 'bg-blue-600 hover:bg-blue-500 text-white'
+                  : 'bg-slate-900 hover:bg-slate-800 text-white'
+              }`}
+            >
+              {plan.cta}
+            </a>
+          </div>
+        </AnimateOnScroll>
+      ))}
+    </div>
+  </section>
+
+  <!-- What Premium Unlocks -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <AnimateOnScroll client:visible>
+      <div class="text-center mb-10 space-y-2">
+        <h2 class="text-2xl font-black text-slate-900">What $10/Month Unlocks</h2>
+        <p class="text-sm text-slate-500">Exclusive, high-paying roles from top companies — not available anywhere else.</p>
+      </div>
+    </AnimateOnScroll>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+      {premiumJobs.map((job, i) => (
+        <AnimateOnScroll client:visible delay={i * 0.1}>
+          <JobCard job={job} slug={job.slug} />
+        </AnimateOnScroll>
+      ))}
+    </div>
+
+    <AnimateOnScroll client:visible delay={0.2}>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/jobs?kind=premium"
+          class="px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full shadow transition text-sm"
+        >
+          Browse Premium Jobs &rarr;
+        </a>
+        <a
+          href={SITE.telegramProfile}
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          class="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow transition text-sm"
+        >
+          Join Premium Community
+        </a>
+      </div>
+    </AnimateOnScroll>
+  </div>
+</Base>

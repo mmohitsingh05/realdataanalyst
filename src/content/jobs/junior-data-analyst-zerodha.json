@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://zerodha.com/careers",
+    "experience":  "0-2 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Excel",
+                   "Python",
+                   "Power BI"
+               ],
+    "salary":  {
+                   "label":  "₹5L – ₹8L",
+                   "currency":  "INR",
+                   "min":  500000,
+                   "max":  800000
+               },
+    "workMode":  "On-site",
+    "company":  "Zerodha",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Junior Data Analyst"
+}

@@ -1,0 +1,666 @@
+---
+import Base from '../layouts/Base.astro';
+import JobCard from '../components/JobCard.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import { getAllJobs, getAllLocations, getAllSkills, getAllWorkModes } from '../lib/jobs';
+
+const allJobs = await getAllJobs();
+const locations = await getAllLocations();
+const allSkills = await getAllSkills();
+const featuredJobs = allJobs.slice(0, 8);
+const totalCount = allJobs.length;
+const premiumCount = allJobs.filter((j) => j.kind === 'premium').length;
+const companyCount = new Set(allJobs.map((j) => j.company)).size;
+const workModes = await getAllWorkModes();
+
+const skillCounts = new Map<string, number>();
+allJobs.forEach(j => j.skills.forEach(s => skillCounts.set(s, (skillCounts.get(s) ?? 0) + 1)));
+const topSkills = [...skillCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s);
+
+const categories = [
+  {
+    title: 'Data Analytics',
+    count: allJobs.filter(j => j.title.toLowerCase().includes('data analyst') || j.title.toLowerCase().includes('business intelligence')).length,
+    icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
+    href: '/jobs?q=data+analyst',
+  },
+  {
+    title: 'Analytics Engineering',
+    count: allJobs.filter(j => j.title.toLowerCase().includes('analytics engineer')).length,
+    icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
+    href: '/jobs?q=analytics+engineer',
+  },
+  {
+    title: 'Leadership',
+    count: allJobs.filter(j => j.title.toLowerCase().includes('lead') || j.title.toLowerCase().includes('staff')).length,
+    icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>',
+    href: '/jobs?q=lead',
+  },
+  {
+    title: 'Remote Roles',
+    count: allJobs.filter(j => j.workMode === 'Remote').length,
+    icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+    href: '/jobs/work-mode/remote',
+  },
+  {
+    title: 'Internships',
+    count: allJobs.filter(j => j.jobType === 'Internship').length,
+    icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+    href: '/jobs?jobType=Internship',
+  },
+  {
+    title: 'Premium Jobs',
+    count: premiumCount,
+    icon: '<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+    href: '/jobs?kind=premium',
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://realdataanalyst.com/#website",
+      "name": "Real Data Analyst",
+      "url": "https://realdataanalyst.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://realdataanalyst.com/jobs?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://realdataanalyst.com/#organization",
+      "name": "Real Data Analyst",
+      "url": "https://realdataanalyst.com",
+      "logo": "https://realdataanalyst.com/logo.svg",
+      "sameAs": ["https://t.me/realdataanalyst"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://realdataanalyst.com/#webpage",
+      "url": "https://realdataanalyst.com/",
+      "name": "Data Analyst Jobs & Salary Guide | Real Data Analyst",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://realdataanalyst.com/#website" },
+      "about": { "@id": "https://realdataanalyst.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://realdataanalyst.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a data analyst do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A data analyst collects, cleans, and interprets data to help organizations make informed business decisions. Core responsibilities include building dashboards, running SQL queries, creating visualizations in tools like Tableau or Power BI, and presenting findings to stakeholders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the average data analyst salary in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The average data analyst salary in India ranges from ₹4 LPA for freshers to ₹15–25 LPA for mid-level professionals with 3–5 years of experience. Senior and lead data analysts at top product companies can earn ₹30 LPA or more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there entry level data analyst jobs available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Many companies actively hire entry level data analysts with 0–2 years of experience. These roles typically require proficiency in SQL, Excel, and basic data visualization tools. Data analyst internships are also available and are a strong pathway into full-time positions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I find remote data analyst jobs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. Remote and hybrid work arrangements are now standard across the Indian tech industry. Real Data Analyst tags every listing by work mode, making it straightforward to filter for remote data analyst jobs. Many fully remote roles are open to candidates across India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often are data analyst jobs updated on the platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Listings are synced directly from company ATS systems, which means new roles appear as soon as they are posted by the hiring company. There is no manual curation delay — the data flows from the source to Real Data Analyst in near real-time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Real Data Analyst free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Browsing, filtering, and applying to all standard listings is completely free. A Premium membership option is available for candidates who want additional features like instant job alerts, salary insights, and direct access to hiring teams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a data analyst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A data analyst is a professional who gathers, processes, and analyzes data to help businesses make smarter decisions. They turn raw numbers into clear insights using tools like SQL, Excel, Python, Tableau, and Power BI, and present those findings to non-technical stakeholders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to become a data analyst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start by mastering the core toolkit — SQL, Excel, and data visualization (Tableau or Power BI) — then add Python for deeper analysis. Build a portfolio with real projects, practice with datasets on Kaggle, and apply to entry level data analyst jobs and internships to get your first break."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a data analyst make?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In India, data analysts typically earn ₹4–6 LPA as freshers, ₹8–15 LPA with 2–5 years of experience, and ₹20 LPA+ in senior or lead roles at top product companies. Pay depends on location, company size, and specialized skills like machine learning or advanced SQL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to become a data analyst with no experience?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You don't need prior job experience — focus on building demonstrable skills. Complete free courses in SQL, Excel, and Python, create 3–4 portfolio projects using public datasets, and target data analyst internships and entry-level roles. Hiring managers care more about a strong portfolio and solid fundamentals than years of experience."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is data analyst a good career?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Data analytics is one of the fastest-growing careers with strong demand across every industry, a clear path from junior to senior roles, and great work-life balance. It also serves as a natural stepping stone into data science, analytics engineering, and product analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 7 steps of data analysis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 7 steps are: (1) define the problem and objectives, (2) collect the data, (3) clean and prepare the data, (4) explore and analyze, (5) interpret results, (6) visualize and communicate findings, and (7) implement and measure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the skills of a data analyst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Core skills include SQL, Excel, Python or R, data visualization (Tableau/Power BI), statistics, and data cleaning. Equally important are soft skills — problem-solving, communication, and storytelling with data, since analysts spend much of their time explaining insights to stakeholders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a 12th pass do a data analyst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Many companies hire data analysts based on skills rather than formal degrees, so a 12th-pass candidate who masters SQL, Excel, and Python can qualify for entry-level roles. Practical experience and a strong portfolio matter more than your educational background."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is data analyst an IT job?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, data analyst is classified as an IT/tech role. It falls under the IT services and analytics umbrella, typically sits within IT or data teams, and requires technical skills like SQL and Python. It is a popular entry point into the broader tech industry, including for career switchers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I learn data analyst in 3 months?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, a focused 3-month plan is realistic for the fundamentals. Spend 4–6 weeks on Excel and SQL, 3–4 weeks on Python and statistics, and the rest building a small portfolio of 2–3 projects. Expect 3–6 months more of practice to reach job-ready confidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 5 main types of data analysis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The five main types are: (1) descriptive — what happened, (2) diagnostic — why it happened, (3) exploratory — discover patterns, (4) predictive — what is likely to happen, and (5) prescriptive — what action to take."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to do data analysis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start by defining the business question, then collect relevant data, clean it, and explore patterns with statistics and visualizations. Draw conclusions, present them clearly to stakeholders with charts and dashboards, and recommend actions based on what the data shows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 5 stages of data analysis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The five stages are: (1) ask — define the problem, (2) prepare — collect and store the data, (3) process — clean and validate, (4) analyze — find patterns and trends, and (5) share — present findings."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Base
+  title="Data Analyst Jobs & Salary Guide | Real Data Analyst"
+  description="Find data analyst jobs across India — entry level, remote, internships, and full-time roles. Compare data analyst salaries and apply in minutes."
+  jsonLd={jsonLd}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden hero-bg-accent pt-12 pb-24 lg:pt-20 lg:pb-32">
+    <!-- Background orbs -->
+    <div class="absolute top-10 left-[10%] w-72 h-72 bg-blue-300/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute bottom-10 right-[5%] w-96 h-96 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-100/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column: Search & Text -->
+        <div class="lg:col-span-7 space-y-8">
+          <AnimateOnScroll client:visible delay={0}>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/70 backdrop-blur-sm rounded-full border border-slate-200 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              <span class="text-xs font-semibold text-slate-600">{totalCount} live data analyst roles across India</span>
+            </div>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll client:visible delay={0.05}>
+            <h1 class="text-5xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
+              Find the perfect<br /><span class="text-blue-600">data analyst job</span> for you
+            </h1>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll client:visible delay={0.1}>
+            <p class="text-lg text-slate-600 font-normal max-w-xl">
+              Browse {totalCount} hand-picked data analyst jobs across India — entry level, remote, internships, and full-time roles from top companies, with transparent data analyst salary insights.
+            </p>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll client:visible delay={0.15}>
+            <form action="/jobs" method="GET" class="p-2 bg-white rounded-2xl shadow-md hover:shadow-lg border border-slate-200 flex flex-col sm:flex-row items-center gap-2 max-w-2xl transition-shadow duration-300">
+              <div class="flex-1 flex items-center gap-3 px-4 w-full">
+                <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" name="q" placeholder="Job Title, Skill, or Company" class="w-full bg-transparent border-none text-slate-800 focus:outline-none text-sm py-2" />
+              </div>
+              <div class="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
+              <div class="flex-1 flex items-center gap-3 px-4 w-full">
+                <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <select name="location" class="w-full bg-transparent border-none text-slate-600 focus:outline-none text-sm py-2 cursor-pointer">
+                  <option value="">All Locations</option>
+                  {locations.map((loc) => (
+                    <option value={loc}>{loc}</option>
+                  ))}
+                </select>
+              </div>
+              <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white p-3.5 rounded-xl flex items-center justify-center transition shadow-md">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </button>
+            </form>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll client:visible delay={0.2}>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-2">Popular:</span>
+              {topSkills.map((skill) => (
+                <a href={`/jobs?skill=${skill}`} class="px-3 py-1 bg-blue-50/80 hover:bg-blue-100 text-blue-700 text-xs font-medium rounded-full transition">
+                  {skill}
+                </a>
+              ))}
+            </div>
+          </AnimateOnScroll>
+
+          <!-- Social proof strip -->
+          <AnimateOnScroll client:visible delay={0.25}>
+            <div class="flex flex-wrap items-center gap-6 pt-2 text-xs text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <span><strong class="text-slate-700">{companyCount}</strong> companies</span>
+              </div>
+              <div class="w-px h-3.5 bg-slate-300"></div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span><strong class="text-slate-700">{locations.length}</strong> cities</span>
+              </div>
+              <div class="w-px h-3.5 bg-slate-300"></div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span><strong class="text-slate-700">{totalCount}</strong> live roles</span>
+              </div>
+              <div class="w-px h-3.5 bg-slate-300 hidden sm:block"></div>
+              <div class="items-center gap-1.5 hidden sm:flex">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>{workModes.join(' · ')}</span>
+              </div>
+            </div>
+          </AnimateOnScroll>
+        </div>
+
+        <!-- Right Column: Image -->
+        <AnimateOnScroll client:visible delay={0.2} y={40} className="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md">
+            <!-- Gradient backdrop blocks -->
+            <div class="absolute -inset-4 bg-gradient-to-br from-slate-900 to-slate-700 rounded-[2.5rem] transform rotate-3 scale-95 opacity-90 shadow-xl"></div>
+            <div class="absolute -inset-2 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-[2.5rem] transform -rotate-2 shadow-lg shadow-blue-500/20"></div>
+            <div class="relative bg-white rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Professional Candidate" class="w-full h-[460px] object-cover object-top" />
+            </div>
+
+            <!-- Salary card (top-right) -->
+            <div class="absolute -right-4 top-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 space-y-2 w-44 hidden sm:block">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Salary Range</span>
+              </div>
+              <p class="text-2xl font-black text-slate-900">₹4–30 LPA</p>
+              <p class="text-[10px] text-slate-500">entry to senior level</p>
+            </div>
+
+            <!-- Live Roles card (bottom-left) -->
+            <div class="absolute -left-6 bottom-8 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-slate-100 space-y-4 w-52 hidden sm:block">
+              <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                </span>
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Live Roles</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-black text-slate-900">{totalCount}</span>
+                <span class="text-[11px] text-slate-500 font-medium">openings</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-black text-blue-600">{premiumCount}</span>
+                <span class="text-[11px] text-slate-500 font-medium">premium</span>
+              </div>
+            </div>
+          </div>
+        </AnimateOnScroll>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AnimateOnScroll client:visible>
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="text-3xl font-extrabold text-slate-900">Search by Category</h2>
+            <p class="text-slate-500 mt-2">Search your career opportunity with our categories</p>
+          </div>
+          <a href="/categories" class="text-blue-600 font-semibold text-sm hover:underline flex items-center gap-1">
+            All Categories &rarr;
+          </a>
+        </div>
+      </AnimateOnScroll>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+        {categories.map((cat, i) => (
+          <AnimateOnScroll client:visible delay={i * 0.05}>
+            <a href={cat.href} class="category-pill-card p-6 flex flex-col items-center text-center justify-between group h-full">
+              <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform" set:html={cat.icon} />
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm">{cat.title}</h3>
+                <p class="text-xs text-slate-500 mt-1">{cat.count} open {cat.count === 1 ? 'role' : 'roles'}</p>
+              </div>
+            </a>
+          </AnimateOnScroll>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Job Offers Section -->
+  <section class="py-20 bg-[#faf8f5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AnimateOnScroll client:visible>
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2 class="text-3xl font-extrabold text-slate-900">Featured Roles</h2>
+          <p class="text-slate-500 mt-2">Latest data analyst jobs, analytics engineering, and leadership roles from top companies</p>
+        </div>
+      </AnimateOnScroll>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredJobs.map((job, i) => (
+          <AnimateOnScroll client:visible delay={i * 0.05}>
+            <JobCard job={job} slug={job.slug} />
+          </AnimateOnScroll>
+        ))}
+      </div>
+
+      <AnimateOnScroll client:visible delay={0.3}>
+        <div class="mt-12 text-center">
+          <a href="/jobs" class="inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg hover:shadow-xl transition">
+            All Job Offers &rarr;
+          </a>
+        </div>
+      </AnimateOnScroll>
+    </div>
+  </section>
+
+  <!-- SEO Content Section -->
+  <section class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 seo-content">
+
+      <h2 class="text-3xl font-extrabold tracking-tight">Real Data Analyst: Your Complete Resource for Data Analyst Jobs</h2>
+      <p>
+        Finding the right <a href="/jobs?q=data+analyst">data analyst job</a> should not mean wading through thousands of irrelevant listings on generic job boards. Real Data Analyst was built to solve that exact problem. It is a focused, purpose-built job search platform that aggregates verified <strong>data analyst jobs</strong> directly from company career pages — powered by the same applicant tracking systems that hiring teams use internally. No scraping, no outdated postings, no noise. Just real, active data analyst roles from companies that are actively hiring right now.
+      </p>
+      <p>
+        Whether you are an experienced professional comparing offers or a fresher searching for your first <strong>data analyst job</strong>, Real Data Analyst gives you a single place to discover roles across India and beyond — with the filters, salary data, and structure that modern job seekers actually need.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">A Curated Home for Data Analyst Jobs</h2>
+      <p>
+        Unlike massive job aggregators that mix data analyst listings with every other role imaginable, Real Data Analyst is purpose-built for the data analytics ecosystem. Every listing on the platform is a genuine <strong>data analyst job</strong> — not a data engineer role repackaged, not a vague "analyst" position that turns out to be sales. The platform pulls listings from company ATS boards including Greenhouse, Lever, and Ashby, which means you see positions the moment they go live on the company's own career page.
+      </p>
+      <p>
+        This approach matters for data analyst job seekers because timing is everything. In competitive hiring markets, the first applications often receive the most attention. By sourcing directly from ATS endpoints rather than relying on third-party scraping, Real Data Analyst ensures that the <strong>data analyst jobs</strong> you browse are current, accurate, and genuinely open.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">Data Analyst Salary Insights You Can Actually Use</h2>
+      <p>
+        One of the biggest questions every candidate has before applying is: <em>what does this role actually pay?</em> Many job boards either hide salary information entirely or display vague ranges that are meaningless. Real Data Analyst tackles the <strong>data analyst salary</strong> question head-on by including transparent salary bands on every listing. Each posting shows a clear compensation range — from entry-level packages starting around ₹4–6 LPA to senior and lead roles that go well above ₹25 LPA.
+      </p>
+      <p>
+        These <strong>data analyst salary</strong> figures are drawn directly from the company's own listing data, not crowd-sourced estimates. You can filter jobs by salary band, sort results from highest to lowest, and compare compensation across companies, locations, and experience levels — all before submitting a single application. For anyone researching what a data analyst earns in Bengaluru versus Mumbai, or comparing startup offers versus FAANG-level packages, this transparency is invaluable.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">Entry Level Data Analyst Jobs and Data Analyst Internships</h2>
+      <p>
+        Breaking into data analytics can feel overwhelming when most job boards surface only senior and mid-level positions. Real Data Analyst makes it easy to find <a href="/jobs?q=entry">entry level data analyst jobs</a> that are designed for candidates with zero to two years of experience. These roles typically require foundational skills in SQL, Excel, and basic Python — exactly what recent graduates and bootcamp completers bring to the table.
+      </p>
+      <p>
+        Beyond full-time entry-level roles, the platform also lists <a href="/jobs?jobType=Internship">data analyst internship</a> opportunities at fast-growing companies. Internships are one of the most reliable pathways into a permanent <strong>data analyst job</strong>, and Real Data Analyst makes them easy to find by tagging them clearly under the Internship job type filter. Whether you are a final-year student looking for a six-month placement or a career switcher seeking hands-on experience, the internship and entry-level listings here give you a direct starting point.
+      </p>
+      <p>
+        For candidates searching specifically for <strong>data analyst entry level jobs</strong>, the platform's experience filter lets you isolate junior and fresher-friendly roles instantly — no need to manually sift through hundreds of listings to find the ones that match your career stage.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">Remote Data Analyst Jobs for Flexible Work</h2>
+      <p>
+        The shift toward remote and hybrid work has permanently changed how data professionals evaluate opportunities. Real Data Analyst reflects this reality by tagging every listing with its work mode — <a href="/jobs/work-mode/remote">remote</a>, hybrid, or on-site — so you can filter for <strong>remote data analyst jobs</strong> without guessing.
+      </p>
+      <p>
+        Remote work in data analytics has grown significantly since 2020, and many top-tier companies now hire data analysts who never set foot in a physical office. Whether you prefer fully <strong>remote data analyst jobs</strong> or want the flexibility of a hybrid arrangement, the work mode filter on Real Data Analyst narrows results to exactly the arrangement you are looking for. This is especially useful for candidates in Tier 2 and Tier 3 cities who want to work for companies headquartered in Bengaluru, Mumbai, or Gurgaon without relocating.
+      </p>
+      <p>
+        The platform also makes it easy to discover <strong>data analyst jobs remote</strong> roles that are specifically open to candidates across India, not just in a single metro. Every listing includes location context so you know exactly whether the position is location-agnostic or requires occasional office visits.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">Data Analyst Jobs Near Me: Location-Based Search</h2>
+      <p>
+        While remote work is expanding, many candidates still prefer or require <strong>data analyst jobs near me</strong> — roles within commuting distance of their current city. Real Data Analyst supports this with a dedicated location filter that lets you browse openings in specific cities and regions across India. Whether you are searching for data analyst positions in Bengaluru, Hyderabad, Pune, Gurgaon, Mumbai, Chennai, or any other tech hub, the location filter surfaces exactly what is available in your area.
+      </p>
+      <p>
+        Each job listing also links to its dedicated location page, giving you a complete view of all openings in a specific city. This makes it simple to compare the local market — see how many companies are hiring, what the typical salary range looks like, and which skills are most in demand in your city. For anyone exploring <strong>data analyst jobs near me</strong>, this structured approach saves time compared to scrolling through generic search results on broader platforms.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">How to Land Your Next Data Analyst Job</h2>
+      <p>
+        Beyond aggregation, Real Data Analyst is designed around the entire <strong>data analyst job</strong> search workflow. Every listing includes a direct apply link that takes you straight to the company's application page — no middleman, no account creation required on the platform itself. Premium listings go a step further, offering verified roles with priority visibility and direct recruitment team contact access.
+      </p>
+      <p>
+        The platform also organizes roles by skill, so if you specialize in SQL, Python, Tableau, Power BI, or any other tool in the modern data stack, you can filter listings to match your exact expertise. This skill-based filtering ensures that every <strong>data analyst job</strong> you see is genuinely relevant to your qualifications — not a generic listing that happens to contain the word "analyst" somewhere in the description.
+      </p>
+      <p>
+        For candidates who want an edge, the <a href="/premium">Premium membership</a> unlocks instant job alerts, salary insights, and direct company contact access — tools that give serious applicants a measurable advantage in competitive hiring rounds.
+      </p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight">Frequently Asked Questions</h2>
+
+      <h3 class="text-lg font-bold">What does a data analyst do?</h3>
+      <p>
+        A data analyst collects, cleans, and interprets data to help organizations make informed business decisions. Core responsibilities include building dashboards, running SQL queries, creating visualizations in tools like Tableau or Power BI, and presenting findings to stakeholders. It is one of the most in-demand roles in the Indian tech ecosystem, with opportunities spanning fintech, e-commerce, SaaS, healthtech, and more.
+      </p>
+
+      <h3 class="text-lg font-bold">What is the average data analyst salary in India?</h3>
+      <p>
+        The average <strong>data analyst salary</strong> in India ranges from ₹4 LPA for freshers to ₹15–25 LPA for mid-level professionals with 3–5 years of experience. Senior and lead data analysts at top product companies can earn ₹30 LPA or more. Location, company size, and specialized skills (like machine learning or advanced SQL) significantly impact compensation. Real Data Analyst shows salary bands on every listing so you can benchmark offers against the market.
+      </p>
+
+      <h3 class="text-lg font-bold">Are there entry level data analyst jobs available?</h3>
+      <p>
+        Yes. Many companies actively hire entry level data analysts with 0–2 years of experience. These roles typically require proficiency in SQL, Excel, and basic data visualization tools. Real Data Analyst filters entry level data analyst jobs by experience level so you can see only the roles that match your career stage. Data analyst internships are also available and are a strong pathway into full-time positions.
+      </p>
+
+      <h3 class="text-lg font-bold">Can I find remote data analyst jobs?</h3>
+      <p>
+        Absolutely. Remote and hybrid work arrangements are now standard across the Indian tech industry. Real Data Analyst tags every listing by work mode, making it straightforward to filter for <strong>remote data analyst jobs</strong>. Many fully remote roles are open to candidates across India, giving you the flexibility to work from anywhere while earning a competitive salary.
+      </p>
+
+      <h3 class="text-lg font-bold">How often are data analyst jobs updated on the platform?</h3>
+      <p>
+        Listings are synced directly from company ATS systems, which means new roles appear as soon as they are posted by the hiring company. There is no manual curation delay — the data flows from the source to Real Data Analyst in near real-time, ensuring you always see the freshest <strong>data analyst jobs</strong> available.
+      </p>
+
+      <h3 class="text-lg font-bold">Is Real Data Analyst free to use?</h3>
+      <p>
+        Yes. Browsing, filtering, and applying to all standard listings is completely free. A Premium membership option is available for candidates who want additional features like instant job alerts, salary insights, and direct access to hiring teams — but the core platform remains free for all users.
+      </p>
+
+      <h3 class="text-lg font-bold">What is a data analyst?</h3>
+      <p>
+        A data analyst is a professional who gathers, processes, and analyzes data to help businesses make smarter decisions. They turn raw numbers into clear insights using tools like SQL, Excel, Python, Tableau, and Power BI, and present those findings to non-technical stakeholders.
+      </p>
+
+      <h3 class="text-lg font-bold">How to become a data analyst?</h3>
+      <p>
+        Start by mastering the core toolkit — <strong>SQL</strong>, <strong>Excel</strong>, and data visualization (Tableau or Power BI) — then add <strong>Python</strong> for deeper analysis. Build a portfolio with real projects, practice with datasets on Kaggle, and apply to <a href="/jobs?q=data+analyst">entry level data analyst jobs</a> and <a href="/jobs?jobType=Internship">internships</a> to get your first break.
+      </p>
+
+      <h3 class="text-lg font-bold">How much does a data analyst make?</h3>
+      <p>
+        In India, data analysts typically earn <strong>₹4–6 LPA</strong> as freshers, <strong>₹8–15 LPA</strong> with 2–5 years of experience, and <strong>₹20 LPA+</strong> in senior or lead roles at top product companies. Pay depends on location, company size, and specialized skills like machine learning or advanced SQL.
+      </p>
+
+      <h3 class="text-lg font-bold">How to become a data analyst with no experience?</h3>
+      <p>
+        You don't need prior job experience — focus on building demonstrable skills. Complete free courses in SQL, Excel, and Python, create 3–4 portfolio projects using public datasets, and target data analyst <a href="/jobs?jobType=Internship">internships</a> and entry-level roles. Hiring managers care more about a strong portfolio and solid fundamentals than years of experience.
+      </p>
+
+      <h3 class="text-lg font-bold">Is data analyst a good career?</h3>
+      <p>
+        Yes. Data analytics is one of the fastest-growing careers with strong demand across every industry, a clear path from junior to senior roles, and great work-life balance. It also serves as a natural stepping stone into data science, analytics engineering, and product analytics.
+      </p>
+
+      <h3 class="text-lg font-bold">What are the 7 steps of data analysis?</h3>
+      <p>
+        The 7 steps are: (1) define the problem and objectives, (2) collect the data, (3) clean and prepare the data, (4) explore and analyze, (5) interpret results, (6) visualize and communicate findings, and (7) implement and measure.
+      </p>
+
+      <h3 class="text-lg font-bold">What are the skills of a data analyst?</h3>
+      <p>
+        Core skills include <strong>SQL</strong>, <strong>Excel</strong>, <strong>Python</strong> or R, data visualization (Tableau/Power BI), statistics, and data cleaning. Equally important are soft skills — problem-solving, communication, and storytelling with data, since analysts spend much of their time explaining insights to stakeholders.
+      </p>
+
+      <h3 class="text-lg font-bold">Can a 12th pass do a data analyst?</h3>
+      <p>
+        Yes. Many companies hire data analysts based on skills rather than formal degrees, so a 12th-pass candidate who masters SQL, Excel, and Python can qualify for entry-level roles. Practical experience and a strong portfolio matter more than your educational background.
+      </p>
+
+      <h3 class="text-lg font-bold">Is data analyst an IT job?</h3>
+      <p>
+        Yes, data analyst is classified as an IT/tech role. It falls under the IT services and analytics umbrella, typically sits within IT or data teams, and requires technical skills like SQL and Python. It is a popular entry point into the broader tech industry, including for career switchers.
+      </p>
+
+      <h3 class="text-lg font-bold">Can I learn data analyst in 3 months?</h3>
+      <p>
+        Yes, a focused 3-month plan is realistic for the fundamentals. Spend 4–6 weeks on Excel and SQL, 3–4 weeks on Python and statistics, and the rest building a small portfolio of 2–3 projects. Expect 3–6 months more of practice to reach job-ready confidence.
+      </p>
+
+      <h3 class="text-lg font-bold">What are the 5 main types of data analysis?</h3>
+      <p>
+        The five main types are: (1) <strong>descriptive</strong> — what happened, (2) <strong>diagnostic</strong> — why it happened, (3) <strong>exploratory</strong> — discover patterns, (4) <strong>predictive</strong> — what is likely to happen, and (5) <strong>prescriptive</strong> — what action to take.
+      </p>
+
+      <h3 class="text-lg font-bold">How to do data analysis?</h3>
+      <p>
+        Start by defining the business question, then collect relevant data, clean it, and explore patterns with statistics and visualizations. Draw conclusions, present them clearly to stakeholders with charts and dashboards, and recommend actions based on what the data shows.
+      </p>
+
+      <h3 class="text-lg font-bold">What are the 5 stages of data analysis?</h3>
+      <p>
+        The five stages are: (1) <strong>ask</strong> — define the problem, (2) <strong>prepare</strong> — collect and store the data, (3) <strong>process</strong> — clean and validate, (4) <strong>analyze</strong> — find patterns and trends, and (5) <strong>share</strong> — present findings.
+      </p>
+
+      <div class="mt-10 not-prose">
+        <p class="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4">Explore</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <a href="/jobs" class="group flex items-center gap-3 p-4 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-100 hover:border-blue-200 transition-all duration-200 no-underline hover:no-underline">
+            <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600 text-white shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-slate-800 truncate">All Jobs</span>
+              <span class="block text-xs text-slate-500">Browse all listings</span>
+            </div>
+          </a>
+          <a href="/jobs/work-mode/remote" class="group flex items-center gap-3 p-4 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-100 hover:border-blue-200 transition-all duration-200 no-underline hover:no-underline">
+            <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-emerald-500 text-white shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-slate-800 truncate">Remote Roles</span>
+              <span class="block text-xs text-slate-500">Work from anywhere</span>
+            </div>
+          </a>
+          <a href="/jobs?jobType=Internship" class="group flex items-center gap-3 p-4 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-100 hover:border-blue-200 transition-all duration-200 no-underline hover:no-underline">
+            <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-amber-500 text-white shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-slate-800 truncate">Internships</span>
+              <span class="block text-xs text-slate-500">Kick-start your career</span>
+            </div>
+          </a>
+          <a href="/categories" class="group flex items-center gap-3 p-4 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-100 hover:border-blue-200 transition-all duration-200 no-underline hover:no-underline">
+            <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-violet-500 text-white shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-slate-800 truncate">Categories</span>
+              <span class="block text-xs text-slate-500">Browse by specialty</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

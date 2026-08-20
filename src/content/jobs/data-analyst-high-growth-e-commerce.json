@@ -1,0 +1,23 @@
+{
+    "experience":  "3-5 years",
+    "jobType":  "Full-time",
+    "type":  "premium",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Looker",
+                   "A/B Testing",
+                   "Cohort Analysis"
+               ],
+    "premium":  true,
+    "company":  "High-Growth E-commerce — Confidential",
+    "workMode":  "Remote",
+    "salary":  {
+                   "label":  "₹18L – ₹28L",
+                   "currency":  "INR",
+                   "min":  1800000,
+                   "max":  2800000
+               },
+    "location":  "Remote (India)",
+    "title":  "Data Analyst — High-Growth E-commerce"
+}

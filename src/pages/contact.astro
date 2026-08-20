@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import { SITE } from '../config';
+---
+
+<Base title="Contact Us - Real Data Analyst" description="Get in touch with the Real Data Analyst team. Reach out via email or join our Telegram community for data analyst career support.">
+  <section class="py-20 hero-bg-accent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <AnimateOnScroll client:visible>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900">Contact Us</h1>
+      </AnimateOnScroll>
+      <AnimateOnScroll client:visible delay={0.1}>
+        <p class="text-slate-600 text-base max-w-xl mx-auto">
+          Have a question, suggestion, or partnership inquiry? We would love to hear from you.
+        </p>
+      </AnimateOnScroll>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <AnimateOnScroll client:visible>
+        <div class="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col items-center text-center space-y-6">
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900">Email Us</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              For job listing queries, partnership proposals, or any general enquiries, drop us an email. We respond within 48 hours on business days.
+            </p>
+          </div>
+          <a href={`mailto:${SITE.contactEmail}`} class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-full shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            {SITE.contactEmail}
+          </a>
+        </div>
+      </AnimateOnScroll>
+
+      <AnimateOnScroll client:visible delay={0.1}>
+        <div class="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col items-center text-center space-y-6">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-slate-900">Join Our Community</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Join our Telegram community to stay updated on the latest data analyst job openings, career tips, and networking with fellow analysts across India.
+            </p>
+          </div>
+          <a href={SITE.telegramProfile} target="_blank" rel="nofollow noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-full shadow transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            Join Telegram
+          </a>
+        </div>
+      </AnimateOnScroll>
+
+    </div>
+
+    <AnimateOnScroll client:visible delay={0.2}>
+      <div class="max-w-3xl mx-auto mt-16 text-center">
+        <p class="text-sm text-slate-400 leading-relaxed">
+          For urgent matters regarding premium memberships or billing, please mention your registered email in the subject line so we can prioritise your query.
+        </p>
+      </div>
+    </AnimateOnScroll>
+  </section>
+</Base>

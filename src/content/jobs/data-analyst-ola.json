@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://www.olacabs.com/careers",
+    "experience":  "2-4 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Tableau",
+                   "Excel"
+               ],
+    "salary":  {
+                   "label":  "₹8L – ₹13L",
+                   "currency":  "INR",
+                   "min":  800000,
+                   "max":  1300000
+               },
+    "workMode":  "On-site",
+    "company":  "Ola",
+    "location":  "Gurgaon, Haryana",
+    "title":  "Data Analyst"
+}

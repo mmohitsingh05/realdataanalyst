@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.razorpay.com",
+    "experience":  "3-5 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Power BI",
+                   "Python",
+                   "Data Modeling"
+               ],
+    "salary":  {
+                   "label":  "₹12L – ₹20L",
+                   "currency":  "INR",
+                   "min":  1200000,
+                   "max":  2000000
+               },
+    "workMode":  "Remote",
+    "company":  "Razorpay",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Business Intelligence Analyst"
+}

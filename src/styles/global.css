@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #0969da;
+    --color-primary-hover: #0852ad;
+    --color-navy: #0d1b2a;
+    --color-cream: #faf8f5;
+    --color-light-blue: #f0f7ff;
+    --color-surface: #ffffff;
+    --color-text-main: #111827;
+    --color-text-muted: #6b7280;
+    --color-border: #e5e7eb;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-text-main);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.hero-bg-accent {
+  background: radial-gradient(circle at 80% 20%, rgba(9, 105, 218, 0.08) 0%, rgba(250, 248, 245, 0.5) 100%);
+}
+
+.jobster-card {
+  background: #ffffff;
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jobster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(9, 105, 218, 0.08), 0 8px 10px -6px rgba(9, 105, 218, 0.04);
+  border-color: rgba(9, 105, 218, 0.3);
+}
+
+.jobster-card-premium {
+  background: var(--color-light-blue);
+  border: 1px solid rgba(9, 105, 218, 0.2);
+  border-left: 3px solid #0969da;
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jobster-card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(9, 105, 218, 0.12), 0 8px 10px -6px rgba(9, 105, 218, 0.06);
+  border-color: rgba(9, 105, 218, 0.4);
+}
+
+.category-pill-card {
+  background: var(--color-light-blue);
+  border-radius: 1.25rem;
+  transition: all 0.25s ease;
+}
+
+.category-pill-card:hover {
+  background: #e0f0ff;
+  transform: translateY(-2px);
+}
+
+.work-mode-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.work-mode-dot-remote { background-color: #059669; }
+.work-mode-dot-hybrid { background-color: #d97706; }
+.work-mode-dot-on-site { background-color: #64748b; }
+
+.seo-content h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.seo-content h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.seo-content p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #475569;
+  margin-bottom: 1rem;
+}
+
+.seo-content strong {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.seo-content em {
+  font-style: italic;
+}
+
+.seo-content a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.seo-content a:hover {
+  text-decoration: underline;
+}

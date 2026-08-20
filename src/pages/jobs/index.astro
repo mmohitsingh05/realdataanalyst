@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import JobCard from '../../components/JobCard.astro';
+import Filters from '../../components/Filters.astro';
+import { getAllJobs } from '../../lib/jobs';
+
+const allJobs = await getAllJobs();
+---
+
+<Base title="Browse Jobs - Real Data Analyst">
+  <div class="bg-slate-50 border-b border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-black text-slate-900">Explore Open Roles</h1>
+      <p class="text-slate-500 text-sm mt-1">Discover opportunities across data analytics, engineering, and product leadership.</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Active Search Info -->
+    <div id="search-info" class="hidden mb-6 bg-blue-50 border border-blue-100 rounded-xl px-5 py-3 flex items-center justify-between">
+      <span id="search-text" class="text-sm text-slate-700"></span>
+      <button id="clear-search" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Clear</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Sidebar Filters -->
+      <aside class="lg:col-span-3">
+        <div class="sticky top-28 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+          <Filters />
+        </div>
+      </aside>
+
+      <!-- Main Job Grid -->
+      <main class="lg:col-span-9">
+        <div class="flex items-center justify-between mb-6">
+          <span id="job-count" class="text-xs font-semibold text-slate-500">Showing {allJobs.length} Positions</span>
+          <select id="sort-select" class="text-xs font-medium bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-blue-600">
+            <option value="recent">Most Recent</option>
+            <option value="salary-desc">Highest Salary</option>
+            <option value="salary-asc">Lowest Salary</option>
+          </select>
+        </div>
+
+        <div id="job-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {allJobs.map((job) => (
+            <div
+              class="job-item"
+              data-title={job.title.toLowerCase()}
+              data-company={(job.company ?? '').toLowerCase()}
+              data-location={job.location.toLowerCase()}
+              data-workmode={job.workMode.toLowerCase()}
+              data-skills={job.skills.join(',').toLowerCase()}
+              data-experience={job.experience.toLowerCase()}
+              data-jobtype={job.jobType.toLowerCase()}
+              data-kind={job.kind}
+              data-salary-min={job.salary.min}
+              data-salary-max={job.salary.max}
+            >
+              <JobCard job={job} slug={job.slug} />
+            </div>
+          ))}
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="hidden text-center py-16">
+          <p class="text-slate-500 text-sm">No jobs match your current filters.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('job-grid')!;
+    const items = Array.from(grid.querySelectorAll('.job-item')) as HTMLElement[];
+    const countEl = document.getElementById('job-count')!;
+    const noResults = document.getElementById('no-results')!;
+    const searchInfo = document.getElementById('search-info')!;
+    const searchText = document.getElementById('search-text')!;
+    const clearBtn = document.getElementById('clear-search')!;
+    const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
+
+    // Read URL params
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q')?.toLowerCase() ?? '';
+    const location = params.get('location')?.toLowerCase() ?? '';
+    const workMode = params.get('workMode')?.toLowerCase() ?? '';
+    const skill = params.get('skill')?.toLowerCase() ?? '';
+    const kind = params.get('kind')?.toLowerCase() ?? '';
+    const jobType = params.get('jobType')?.toLowerCase() ?? '';
+
+    // Auto-check kind checkbox if param present
+    if (kind === 'normal' || kind === 'premium') {
+      const cb = document.querySelector(`input[name="kind"][value="${kind}"]`) as HTMLInputElement | null;
+      if (cb) cb.checked = true;
+    }
+
+    // Auto-check jobType checkbox if param present
+    if (jobType) {
+      const cb = document.querySelector(`input[name="jobType"][value="${jobType}"]`) as HTMLInputElement | null;
+      if (cb) cb.checked = true;
+    }
+
+    // Show search info banner if params exist
+    const parts: string[] = [];
+    if (q) parts.push(`"${q}"`);
+    if (location) parts.push(`in ${location}`);
+    if (workMode) parts.push(`— ${workMode}`);
+    if (skill) parts.push(`requiring ${skill}`);
+    if (kind === 'normal') parts.push('standard jobs');
+    if (kind === 'premium') parts.push('premium jobs');
+    if (jobType) parts.push(jobType);
+    if (parts.length > 0) {
+      searchInfo.classList.remove('hidden');
+      searchText.textContent = `Showing results for ${parts.join(' ')}`;
+    }
+
+    function applyFilters() {
+      const activeWorkModes = getCheckedValues('workMode');
+      const activeJobTypes = getCheckedValues('jobType');
+      const activeKinds = getCheckedValues('kind');
+      const activeSalary = getActiveSalaryBand();
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const d = item.dataset;
+        let show = true;
+
+        // URL param filters
+        if (q && !`${d.title} ${d.company} ${d.skills} ${d.location}`.includes(q)) show = false;
+        if (location && d.location !== location) show = false;
+        if (workMode && d.workmode !== workMode) show = false;
+        if (skill && !d.skills?.includes(skill)) show = false;
+        if (kind && d.kind !== kind) show = false;
+        if (jobType && d.jobtype !== jobType) show = false;
+
+        // Checkbox filters
+        if (activeWorkModes.length && !activeWorkModes.includes(d.workmode ?? '')) show = false;
+        if (activeJobTypes.length && !activeJobTypes.includes(d.jobtype ?? '')) show = false;
+        if (activeKinds.length && !activeKinds.includes(d.kind ?? '')) show = false;
+        if (activeSalary) {
+          const min = parseInt(d.salaryMin ?? '0');
+          if (activeSalary.max !== Infinity && (min < activeSalary.min || parseInt(d.salaryMax ?? '0') > activeSalary.max)) show = false;
+          if (activeSalary.max === Infinity && min < activeSalary.min) show = false;
+        }
+
+        item.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      countEl.textContent = `Showing ${visibleCount} Position${visibleCount !== 1 ? 's' : ''}`;
+      noResults.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function getCheckedValues(name: string): string[] {
+      const boxes = document.querySelectorAll(`input[name="${name}"]:checked`) as NodeListOf<HTMLInputElement>;
+      return Array.from(boxes).map((b) => b.value.toLowerCase());
+    }
+
+    function getActiveSalaryBand(): { min: number; max: number } | null {
+      const checked = document.querySelector('input[name="salaryBand"]:checked') as HTMLInputElement | null;
+      if (!checked || checked.value === '0-Infinity') return null;
+      const [min, max] = checked.value.split('-').map(Number);
+      return { min, max: max === Infinity ? Infinity : max };
+    }
+
+    // Checkbox change listeners
+    document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener('change', applyFilters);
+    });
+
+    // Sort
+    sortSelect.addEventListener('change', () => {
+      const arr = [...items];
+      arr.sort((a, b) => {
+        const aMin = parseInt(a.dataset.salaryMin ?? '0');
+        const bMin = parseInt(b.dataset.salaryMin ?? '0');
+        if (sortSelect.value === 'salary-desc') return bMin - aMin;
+        if (sortSelect.value === 'salary-asc') return aMin - bMin;
+        return 0;
+      });
+      arr.forEach((el) => grid.appendChild(el));
+    });
+
+    // Clear search
+    clearBtn.addEventListener('click', () => {
+      window.location.href = '/jobs';
+    });
+
+    // Initial filter
+    applyFilters();
+  });
+</script>

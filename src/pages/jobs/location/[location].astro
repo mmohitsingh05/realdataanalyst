@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobCard from '../../../components/JobCard.astro';
+import { getAllJobs } from '../../../lib/jobs';
+import { slugify } from '../../../lib/slug';
+
+export async function getStaticPaths() {
+  const allJobs = await getAllJobs();
+  const locations = [...new Set(allJobs.map((job) => job.location))];
+
+  return locations.map((loc) => ({
+    params: { location: slugify(loc) },
+    props: {
+      locationName: loc,
+      jobs: allJobs.filter((job) => job.location === loc)
+    },
+  }));
+}
+
+const { locationName, jobs } = Astro.props;
+---
+
+<Base title={`Jobs in ${locationName} - Real Data Analyst`}>
+  <div class="bg-slate-50 border-b border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+        <a href="/jobs" class="hover:text-blue-600">Jobs</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">Location</span>
+      </div>
+      <h1 class="text-3xl font-black text-slate-900">Positions in {locationName}</h1>
+      <p class="text-slate-500 text-sm mt-1">Showing {jobs.length} open opportunities in this area.</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {jobs.map((job) => (
+        <JobCard job={job} slug={job.slug} />
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import { SITE } from '../config';
+---
+
+<Base title="Disclaimer - Real Data Analyst" description="Disclaimer regarding the accuracy of job listings, salary data, and information provided on the Real Data Analyst platform.">
+  <section class="py-20 hero-bg-accent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <AnimateOnScroll client:visible>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900">Disclaimer</h1>
+      </AnimateOnScroll>
+      <AnimateOnScroll client:visible delay={0.1}>
+        <p class="text-slate-500 text-sm">Last updated: August 20, 2026</p>
+      </AnimateOnScroll>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 seo-content">
+
+      <h2>Job Listing Accuracy</h2>
+      <p>
+        All job listings on Real Data Analyst are sourced directly from company ATS endpoints (Greenhouse, Lever, Ashby) and reflect data as it exists at the time of sync. While we strive for accuracy, listings may become outdated, filled, or modified by the hiring company without notification to us. We do not guarantee that every listing is current or that positions are still open.
+      </p>
+
+      <h2>Salary and Compensation Data</h2>
+      <p>
+        Salary information displayed on the platform is provided directly by the hiring company in their job listing. Where salary data is not available, we do not display estimates. All salary figures should be treated as indicative and may vary based on individual qualifications, experience, negotiation, location, and company-specific factors. Salary data does not constitute financial or career advice.
+      </p>
+
+      <h2>Not an Employer or Recruiter</h2>
+      <p>
+        Real Data Analyst is an informational platform only. We are not an employer, recruitment agency, staffing firm, or career consultancy. We do not review resumes, conduct interviews, make hiring decisions, or guarantee job placement. All applications are processed directly by the hiring company through their own systems.
+      </p>
+
+      <h2>External Links</h2>
+      <p>
+        This platform contains links to external company career pages, application portals, and other third-party websites. Real Data Analyst has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any external sites or services.
+      </p>
+
+      <h2>Career and Financial Advice</h2>
+      <p>
+        Nothing on this platform constitutes professional career advice, financial advice, or legal advice. While we provide general information about the data analytics job market, you should consult qualified professionals for decisions related to your career, salary negotiations, or financial planning.
+      </p>
+
+      <h2>No Guarantee of Results</h2>
+      <p>
+        Use of this platform does not guarantee that you will find employment, receive interview invitations, or obtain any specific outcome. Job search success depends on many factors including your qualifications, experience, interview performance, and market conditions.
+      </p>
+
+      <h2>Platform Availability</h2>
+      <p>
+        We aim to keep the platform available at all times, but we do not guarantee uninterrupted or error-free operation. Real Data Analyst may be temporarily unavailable due to maintenance, updates, or circumstances beyond our control.
+      </p>
+
+      <h2>Changes to This Disclaimer</h2>
+      <p>
+        We may update this disclaimer from time to time. Changes will be posted on this page with an updated "Last updated" date.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For questions about this disclaimer, please email us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+
+    </div>
+  </section>
+</Base>

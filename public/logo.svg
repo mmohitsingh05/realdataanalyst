@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <!-- Icon: Bar chart with trend line -->
+  <rect x="2" y="10" width="10" height="38" rx="2.5" fill="#0969da"/>
+  <rect x="16" y="22" width="10" height="26" rx="2.5" fill="#3b82f6"/>
+  <rect x="30" y="4" width="10" height="44" rx="2.5" fill="#0969da"/>
+  <rect x="44" y="16" width="10" height="32" rx="2.5" fill="#3b82f6"/>
+  <!-- Trend line -->
+  <path d="M7 24 L21 14 L35 8 L49 18" stroke="#0969da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Text: RealDataAnalyst -->
+  <text x="66" y="24" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="#0f172a">Real</text>
+  <text x="110" y="24" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="#0969da">Data</text>
+  <text x="157" y="24" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="#0f172a">Analyst</text>
+  <!-- Tagline -->
+  <text x="66" y="42" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="10" fill="#94a3b8">Data Analyst Jobs in India</text>
+</svg>

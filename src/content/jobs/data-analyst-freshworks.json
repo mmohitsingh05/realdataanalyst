@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.freshworks.com",
+    "experience":  "2-4 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Excel",
+                   "Tableau"
+               ],
+    "salary":  {
+                   "label":  "₹8L – ₹14L",
+                   "currency":  "INR",
+                   "min":  800000,
+                   "max":  1400000
+               },
+    "workMode":  "Hybrid",
+    "company":  "Freshworks",
+    "location":  "Chennai, Tamil Nadu",
+    "title":  "Data Analyst"
+}

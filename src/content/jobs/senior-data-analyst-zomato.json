@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.zomato.com",
+    "experience":  "4-6 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Looker",
+                   "A/B Testing"
+               ],
+    "salary":  {
+                   "label":  "₹15L – ₹25L",
+                   "currency":  "INR",
+                   "min":  1500000,
+                   "max":  2500000
+               },
+    "workMode":  "Hybrid",
+    "company":  "Zomato",
+    "location":  "Gurgaon, Haryana",
+    "title":  "Senior Data Analyst"
+}

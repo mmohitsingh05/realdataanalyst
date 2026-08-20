@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import { SITE } from '../config';
+---
+
+<Base title="Terms and Conditions - Real Data Analyst" description="Terms and conditions governing the use of the Real Data Analyst job search platform and its services.">
+  <section class="py-20 hero-bg-accent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <AnimateOnScroll client:visible>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900">Terms and Conditions</h1>
+      </AnimateOnScroll>
+      <AnimateOnScroll client:visible delay={0.1}>
+        <p class="text-slate-500 text-sm">Last updated: August 20, 2026</p>
+      </AnimateOnScroll>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 seo-content">
+
+      <h2>Acceptance of Terms</h2>
+      <p>
+        By accessing or using the Real Data Analyst platform (<a href={SITE.url}>{SITE.url}</a>), you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use this website.
+      </p>
+
+      <h2>Use of the Platform</h2>
+      <p>
+        Real Data Analyst is a job search platform designed to aggregate and display data analyst job listings sourced directly from company applicant tracking systems (ATS). You may use this platform solely for personal, non-commercial job search purposes.
+      </p>
+      <p>
+        You agree not to misuse the platform, including but not limited to: scraping content at scale, submitting automated requests, attempting to access restricted areas, or using the platform for any unlawful purpose.
+      </p>
+
+      <h2>Job Listings and Accuracy</h2>
+      <p>
+        All job listings displayed on Real Data Analyst are sourced directly from company ATS endpoints (such as Greenhouse, Lever, and Ashby). While we strive to ensure accuracy, we do not guarantee that every listing is current, complete, or free of errors. Job availability, salary information, and other details are maintained by the hiring company and may change without notice.
+      </p>
+      <p>
+        Real Data Analyst is not an employer, recruitment agency, or staffing service. We do not accept or process job applications on behalf of any company. When you apply to a role, you are directed to the hiring company's own application portal.
+      </p>
+
+      <h2>Premium Membership</h2>
+      <p>
+        Premium membership features are provided as-is. Subscription fees are non-refundable once the billing cycle has commenced. Real Data Analyst reserves the right to modify premium features, pricing, and terms with reasonable advance notice to subscribers.
+      </p>
+
+      <h2>Intellectual Property</h2>
+      <p>
+        All content, design, logos, and source code of the Real Data Analyst platform are owned by or licensed to Real Data Analyst. You may not reproduce, distribute, or create derivative works from any content on this site without prior written consent.
+      </p>
+
+      <h2>Limitation of Liability</h2>
+      <p>
+        Real Data Analyst shall not be held liable for any damages arising from your use of the platform, including but not limited to direct, indirect, incidental, consequential, or punitive damages. The platform is provided on an "as is" and "as available" basis without warranties of any kind.
+      </p>
+
+      <h2>External Links</h2>
+      <p>
+        This platform contains links to external company career pages and application portals. Real Data Analyst has no control over the content or privacy practices of these external sites and accepts no responsibility for them.
+      </p>
+
+      <h2>Changes to These Terms</h2>
+      <p>
+        We may update these Terms and Conditions from time to time. Changes will be posted on this page with an updated "Last updated" date. Continued use of the platform after any changes constitutes acceptance of the revised terms.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you have questions about these terms, please email us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+
+    </div>
+  </section>
+</Base>

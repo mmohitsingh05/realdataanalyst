@@ -1,0 +1,23 @@
+{
+    "experience":  "4-7 years",
+    "jobType":  "Full-time",
+    "type":  "premium",
+    "skills":  [
+                   "SQL",
+                   "dbt",
+                   "Airflow",
+                   "BigQuery",
+                   "Python"
+               ],
+    "premium":  true,
+    "company":  "FinTech — Confidential",
+    "workMode":  "Remote",
+    "salary":  {
+                   "label":  "₹25L – ₹40L",
+                   "currency":  "INR",
+                   "min":  2500000,
+                   "max":  4000000
+               },
+    "location":  "Remote (India)",
+    "title":  "Senior Analytics Engineer — Fintech"
+}

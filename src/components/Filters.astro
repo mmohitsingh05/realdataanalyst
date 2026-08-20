@@ -1,0 +1,68 @@
+---
+const workModes = ['Remote', 'Hybrid', 'On-site'];
+const jobTypes = ['Full-time', 'Contract', 'Internship'];
+const salaryBands = [
+  { label: 'Any', value: '0-Infinity' },
+  { label: 'Under ₹8L', value: '0-800000' },
+  { label: '₹8L – ₹15L', value: '800000-1500000' },
+  { label: '₹15L – ₹25L', value: '1500000-2500000' },
+  { label: '₹25L – ₹40L', value: '2500000-4000000' },
+  { label: '₹40L+', value: '4000000-Infinity' },
+];
+---
+
+<div class="space-y-6">
+  <div>
+    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Work Mode</h3>
+    <div class="space-y-2">
+      {workModes.map((mode) => (
+        <label class="flex items-center gap-3 text-sm text-slate-600 cursor-pointer hover:text-slate-900">
+          <input type="checkbox" name="workMode" value={mode} class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300" />
+          <span>{mode}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-slate-100">
+    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Job Type</h3>
+    <div class="space-y-2">
+      {jobTypes.map((type) => (
+        <label class="flex items-center gap-3 text-sm text-slate-600 cursor-pointer hover:text-slate-900">
+          <input type="checkbox" name="jobType" value={type} class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300" />
+          <span>{type}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-slate-100">
+    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Salary Range</h3>
+    <div class="space-y-2">
+      {salaryBands.map((band) => (
+        <label class="flex items-center gap-3 text-sm text-slate-600 cursor-pointer hover:text-slate-900">
+          <input type="radio" name="salaryBand" value={band.value} class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300" />
+          <span>{band.label}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-slate-100">
+    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Category</h3>
+    <div class="space-y-2">
+      <label class="flex items-center gap-3 text-sm text-slate-600 cursor-pointer hover:text-slate-900">
+        <input type="checkbox" name="kind" value="normal" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300" />
+        <span>Standard Jobs</span>
+      </label>
+      <label class="flex items-center gap-3 text-sm text-slate-600 cursor-pointer hover:text-slate-900">
+        <input type="checkbox" name="kind" value="premium" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300" />
+        <span>Premium Jobs</span>
+      </label>
+    </div>
+  </div>
+
+  <a href="/jobs" class="block w-full py-2.5 text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition">
+    Reset Filters
+  </a>
+</div>

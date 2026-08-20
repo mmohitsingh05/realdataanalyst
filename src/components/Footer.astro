@@ -1,0 +1,63 @@
+---
+import { SITE } from '../config';
+---
+
+<footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-5 gap-10">
+    <div class="space-y-4">
+      <img src="/logo.svg" alt="Real Data Analyst" class="h-10 w-auto brightness-0 invert" />
+      <p class="text-xs text-slate-400 leading-relaxed">Browse, search, and filter data analyst jobs in India. Verified roles from top companies, structured filters, fast and minimal.</p>
+    </div>
+
+    <div>
+      <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">For Candidates</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="/jobs" class="hover:text-white transition">Browse Jobs</a></li>
+        <li><a href="/jobs?kind=normal" class="hover:text-white transition">Free Jobs</a></li>
+        <li><a href="/premium" class="hover:text-white transition">Premium Jobs</a></li>
+        <li><a href={SITE.telegramProfile} target="_blank" rel="nofollow noopener noreferrer" class="hover:text-white transition">Telegram Community</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Categories</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="/categories" class="hover:text-white transition">Browse All</a></li>
+        <li><a href="/jobs?skill=SQL" class="hover:text-white transition">SQL Roles</a></li>
+        <li><a href="/jobs?skill=Python" class="hover:text-white transition">Python Roles</a></li>
+        <li><a href="/jobs/work-mode/remote" class="hover:text-white transition">Remote Jobs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Company</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="/about" class="hover:text-white transition">About Us</a></li>
+        <li><a href="/contact" class="hover:text-white transition">Contact</a></li>
+        <li><a href="/jobs" class="hover:text-white transition">All Jobs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Legal</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="/privacy-policy" class="hover:text-white transition">Privacy Policy</a></li>
+        <li><a href="/terms" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+        <li><a href="/disclaimer" class="hover:text-white transition">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-xs text-slate-500">&copy; {new Date().getFullYear()} Real Data Analyst. All rights reserved.</p>
+    <div class="flex items-center gap-6 text-xs text-slate-500">
+      <a href={SITE.telegramProfile} target="_blank" rel="nofollow noopener noreferrer" class="hover:text-white transition">Telegram</a>
+      <a href="/about" class="hover:text-white transition">About</a>
+      <a href="/contact" class="hover:text-white transition">Contact</a>
+      <a href="/premium" class="hover:text-white transition">Premium</a>
+      <a href="/privacy-policy" class="hover:text-white transition">Privacy</a>
+      <a href="/terms" class="hover:text-white transition">Terms</a>
+    </div>
+  </div>
+</footer>

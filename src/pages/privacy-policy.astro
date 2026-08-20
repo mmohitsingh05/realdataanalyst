@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import AnimateOnScroll from '../components/motion/AnimateOnScroll.tsx';
+import { SITE } from '../config';
+---
+
+<Base title="Privacy Policy - Real Data Analyst" description="How Real Data Analyst collects, uses, and protects your personal information and browsing data.">
+  <section class="py-20 hero-bg-accent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <AnimateOnScroll client:visible>
+        <h1 class="text-4xl sm:text-5xl font-black text-slate-900">Privacy Policy</h1>
+      </AnimateOnScroll>
+      <AnimateOnScroll client:visible delay={0.1}>
+        <p class="text-slate-500 text-sm">Last updated: August 20, 2026</p>
+      </AnimateOnScroll>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 seo-content">
+
+      <h2>Information We Collect</h2>
+      <p>
+        Real Data Analyst is designed to minimise data collection. We do not require account creation or login to browse job listings. The types of information we may collect include:
+      </p>
+      <p>
+        <strong>Browsing data:</strong> Standard server logs including IP address, browser type, operating system, referral URLs, and pages visited. This data is collected automatically and used to maintain platform security and improve performance.
+      </p>
+      <p>
+        <strong>Search preferences:</strong> Filter selections and search queries you enter on the platform. These are stored locally in your browser and are not transmitted to our servers.
+      </p>
+      <p>
+        <strong>Premium membership information:</strong> If you subscribe to Premium, we collect your email address and payment information necessary to process your subscription. Payment processing is handled by third-party payment providers and we do not store your full payment card details.
+      </p>
+
+      <h2>How We Use Your Information</h2>
+      <p>
+        Browsing and analytics data is used solely to operate and improve the platform, monitor traffic patterns, detect abuse, and ensure platform stability. We do not sell, rent, or share your personal data with third parties for marketing purposes.
+      </p>
+      <p>
+        If you contact us via email, your email address and message content are used only to respond to your enquiry and are not retained beyond what is necessary to resolve your request.
+      </p>
+
+      <h2>Cookies and Analytics</h2>
+      <p>
+        Real Data Analyst uses only essential cookies required for site functionality. We do not use advertising trackers or third-party analytics services that profile individual users. Any performance data collected (such as page load times) is aggregated and anonymised.
+      </p>
+
+      <h2>Job Listing Data</h2>
+      <p>
+        Job listings displayed on this platform are sourced from public ATS endpoints operated by hiring companies. This data is publicly available and is aggregated here for your convenience. We do not collect, store, or process any candidate application data — all applications are directed to the hiring company's own systems.
+      </p>
+
+      <h2>Data Sharing and Third Parties</h2>
+      <p>
+        We do not sell or share your personal information with third parties except: (a) where required by law or legal process; (b) to protect the rights, property, or safety of Real Data Analyst, our users, or the public; or (c) in connection with a merger, acquisition, or sale of assets, with appropriate notice provided to affected users.
+      </p>
+
+      <h2>Data Retention</h2>
+      <p>
+        Browsing data and server logs are retained for a maximum of 90 days. Premium membership data is retained for the duration of your subscription and for 30 days following cancellation. Email correspondence is retained for up to 12 months.
+      </p>
+
+      <h2>Your Rights</h2>
+      <p>
+        You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise any of these rights, please contact us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. We will respond to your request within 30 days.
+      </p>
+
+      <h2>Children's Privacy</h2>
+      <p>
+        This platform is not directed at individuals under the age of 16. We do not knowingly collect personal information from children. If you believe a child has provided us with personal data, please contact us and we will promptly delete it.
+      </p>
+
+      <h2>Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated "Last updated" date. Continued use of the platform after any changes constitutes acceptance of the revised policy.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy-related enquiries, please email us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+
+    </div>
+  </section>
+</Base>

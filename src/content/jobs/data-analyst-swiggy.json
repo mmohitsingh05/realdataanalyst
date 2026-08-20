@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.swiggy.com",
+    "experience":  "1-3 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Excel",
+                   "Metabase"
+               ],
+    "salary":  {
+                   "label":  "₹7L – ₹12L",
+                   "currency":  "INR",
+                   "min":  700000,
+                   "max":  1200000
+               },
+    "workMode":  "Hybrid",
+    "company":  "Swiggy",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Data Analyst"
+}

@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import PremiumCta from '../../components/PremiumCta.astro';
+import { slugify } from '../../lib/slug';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  return jobs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const job = entry.data;
+const isPremium = job.type === 'premium';
+const isNormal = job.type === 'normal';
+---
+
+<Base title={`${job.title}${isPremium ? '' : ` at ${job.company}`} - Real Data Analyst`}>
+  <!-- Breadcrumb -->
+  <div class="bg-slate-50 border-b border-slate-200/80 py-4">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <a href="/" class="hover:text-blue-600">Home</a>
+        <span>/</span>
+        <a href="/jobs" class="hover:text-blue-600">Jobs</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">{job.title}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class={`text-white py-16 ${isPremium ? 'bg-gradient-to-br from-blue-900 via-slate-900 to-blue-900' : 'bg-slate-900'}`}>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3">
+          <a href="/premium" class="inline-block px-3 py-1 text-xs font-semibold rounded-full border bg-blue-500/20 text-blue-300 border-blue-400/30 hover:bg-blue-500/30 transition-colors">
+            {isPremium ? '★ Premium' : job.jobType}
+          </a>
+          <h1 class="text-3xl sm:text-4xl font-extrabold">{job.title}</h1>
+          <p class="text-slate-400 text-sm flex items-center gap-4 flex-wrap">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              {job.company || 'Confidential'}
+            </span>
+            <a href={`/jobs/location/${slugify(job.location)}`} class="inline-flex items-center gap-1.5 hover:text-blue-300 transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              {job.location}
+            </a>
+            <a href={`/jobs/work-mode/${slugify(job.workMode)}`} class="inline-flex items-center gap-1.5 hover:text-blue-300 transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              {job.workMode}
+            </a>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              {job.experience}
+            </span>
+          </p>
+        </div>
+        {isNormal && job.applyUrl ? (
+          <a
+            href={job.applyUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            class="inline-flex items-center justify-center px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow-lg transition"
+          >
+            Apply Now &rarr;
+          </a>
+        ) : (
+          <a href="/premium" class="inline-flex items-center justify-center px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow-lg transition">
+            {isPremium ? '★ Join Premium' : 'Apply Now &rarr;'}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Main Content -->
+      <article class="lg:col-span-8 space-y-8 text-slate-700 leading-relaxed">
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+          <h2 class="text-xl font-bold text-slate-900">Role Overview</h2>
+          <p>We're looking for someone with {job.experience} of experience and skills in {job.skills.join(', ')}.</p>
+
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+            <div>
+              <p class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Salary</p>
+              <p class={`text-sm font-semibold ${isPremium ? 'text-blue-700' : 'text-slate-700'}`}>{job.salary.label}</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Experience</p>
+              <p class="text-sm font-semibold text-slate-700">{job.experience}</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Work Mode</p>
+              <a href={`/jobs/work-mode/${slugify(job.workMode)}`} class="text-sm font-semibold text-blue-600 hover:underline">{job.workMode}</a>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Job Type</p>
+              <p class="text-sm font-semibold text-slate-700">{job.jobType}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class={`p-8 rounded-2xl shadow-sm space-y-4 ${isPremium ? 'bg-blue-50/50 border border-blue-100' : 'bg-white border border-slate-200/80'}`}>
+          <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Required Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            {job.skills.map((skill: string) => (
+              <a
+                href={`/jobs/skill/${slugify(skill)}`}
+                class={`px-3 py-1 text-xs font-medium rounded-lg transition-colors ${
+                  isPremium
+                    ? 'bg-blue-100 text-blue-700 hover:bg-blue-200'
+                    : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600'
+                }`}
+              >
+                {skill}
+              </a>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4 space-y-6">
+        {isNormal && job.applyUrl ? (
+          <div id="apply" class="bg-blue-50/60 p-6 rounded-2xl border border-blue-100 space-y-4">
+            <h3 class="font-bold text-slate-900 text-base">Interested in this position?</h3>
+            <p class="text-xs text-slate-600">Submit your application directly to {job.company}'s talent team.</p>
+            <a
+              href={job.applyUrl}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              class="block w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow transition text-center"
+            >
+              Submit Application
+            </a>
+          </div>
+        ) : (
+          <div id="apply">
+            <PremiumCta />
+          </div>
+        )}
+
+        <!-- Job Meta -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Job Details</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Location</span>
+              <a href={`/jobs/location/${slugify(job.location)}`} class="font-medium text-blue-600 hover:underline">{job.location}</a>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Work Mode</span>
+              <a href={`/jobs/work-mode/${slugify(job.workMode)}`} class="font-medium text-blue-600 hover:underline">{job.workMode}</a>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Experience</span>
+              <span class="font-medium text-slate-700">{job.experience}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Salary</span>
+              <span class="font-medium text-slate-700">{job.salary.label}</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,23 @@
+{
+    "experience":  "5-8 years",
+    "jobType":  "Contract",
+    "type":  "premium",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Snowflake",
+                   "Looker",
+                   "Stakeholder Management"
+               ],
+    "premium":  true,
+    "company":  "FinTech — Confidential",
+    "workMode":  "Remote",
+    "salary":  {
+                   "label":  "₹3L – ₹4.5L/month",
+                   "currency":  "INR",
+                   "min":  300000,
+                   "max":  450000
+               },
+    "location":  "Remote (India)",
+    "title":  "Contract Analytics Lead — FinTech"
+}

@@ -1,0 +1,23 @@
+{
+    "experience":  "5-8 years",
+    "jobType":  "Full-time",
+    "type":  "premium",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "dbt",
+                   "Looker",
+                   "Snowflake"
+               ],
+    "premium":  true,
+    "company":  "Series B SaaS — Confidential",
+    "workMode":  "Remote",
+    "salary":  {
+                   "label":  "₹30L – ₹45L",
+                   "currency":  "INR",
+                   "min":  3000000,
+                   "max":  4500000
+               },
+    "location":  "Remote (India)",
+    "title":  "Staff Data Analyst — Series B SaaS"
+}

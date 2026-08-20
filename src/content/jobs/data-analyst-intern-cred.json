@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.cred.club",
+    "experience":  "0-1 years",
+    "jobType":  "Internship",
+    "type":  "normal",
+    "skills":  [
+                   "Excel",
+                   "SQL",
+                   "Python",
+                   "Pandas"
+               ],
+    "salary":  {
+                   "label":  "₹3L – ₹5L",
+                   "currency":  "INR",
+                   "min":  300000,
+                   "max":  500000
+               },
+    "workMode":  "Remote",
+    "company":  "Cred",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Data Analyst Intern"
+}

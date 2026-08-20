@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://careers.freshworks.com",
+    "experience":  "2-4 years",
+    "jobType":  "Contract",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Looker",
+                   "Google Analytics"
+               ],
+    "salary":  {
+                   "label":  "₹10L – ₹16L",
+                   "currency":  "INR",
+                   "min":  1000000,
+                   "max":  1600000
+               },
+    "workMode":  "Remote",
+    "company":  "Freshworks",
+    "location":  "Chennai, Tamil Nadu",
+    "title":  "Contract Data Analyst"
+}

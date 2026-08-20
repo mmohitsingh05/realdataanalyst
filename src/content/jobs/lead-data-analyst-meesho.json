@@ -1,0 +1,23 @@
+{
+    "applyUrl":  "https://careers.meesho.com",
+    "experience":  "6-9 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "Python",
+                   "Spark",
+                   "Data Modeling",
+                   "Leadership"
+               ],
+    "salary":  {
+                   "label":  "₹20L – ₹32L",
+                   "currency":  "INR",
+                   "min":  2000000,
+                   "max":  3200000
+               },
+    "workMode":  "Hybrid",
+    "company":  "Meesho",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Lead Data Analyst"
+}

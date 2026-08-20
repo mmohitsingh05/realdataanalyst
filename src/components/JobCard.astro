@@ -1,0 +1,151 @@
+---
+import type { ResolvedJob } from '../data/types';
+import { slugify } from '../lib/slug';
+
+interface Props {
+  job: ResolvedJob;
+  slug: string;
+}
+
+const { job, slug } = Astro.props;
+const isPremium = job.kind === 'premium';
+
+const jobTypeColors: Record<string, string> = {
+  'Full-time': 'bg-blue-50 text-blue-700 border-blue-100',
+  'Contract': 'bg-amber-50 text-amber-700 border-amber-100',
+  'Internship': 'bg-teal-50 text-teal-700 border-teal-100',
+  'Part-time': 'bg-rose-50 text-rose-700 border-rose-100',
+};
+
+const workModeDot: Record<string, string> = {
+  'Remote': 'bg-emerald-500 shadow-emerald-200',
+  'Hybrid': 'bg-amber-500 shadow-amber-200',
+  'On-site': 'bg-blue-500 shadow-blue-200',
+};
+
+const avatarGradients = [
+  ['#3b82f6', '#1d4ed8'],
+  ['#059669', '#047857'],
+  ['#d97706', '#b45309'],
+  ['#7c3aed', '#5b21b6'],
+  ['#dc2626', '#b91c1c'],
+  ['#0891b2', '#0e7490'],
+  ['#c026d3', '#a21caf'],
+  ['#ea580c', '#c2410c'],
+];
+
+const companyLabel = job.company ?? 'Confidential';
+const avatarLetter = isPremium ? '★' : (job.company ? job.company.charAt(0) : 'C');
+const avatarStyle = isPremium
+  ? 'background: linear-gradient(135deg, #2563eb, #1d4ed8)'
+  : (() => {
+      const c = job.company ?? 'C';
+      const [from, to] = avatarGradients[c.charCodeAt(0) % avatarGradients.length];
+      return `background: linear-gradient(135deg, ${from}, ${to})`;
+    })();
+---
+
+<div 
+  class={`group relative flex flex-col justify-between h-full p-6 rounded-2xl transition-all duration-300 ${
+    isPremium 
+      ? 'bg-gradient-to-b from-blue-50/80 via-white to-white border-2 border-blue-500/40 shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-blue-600' 
+      : 'bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-500/30'
+  }`}
+>
+  <!-- Main Body Content -->
+  <div class="space-y-4">
+    
+    <!-- Top Metadata Row -->
+    <div class="flex items-center justify-between">
+      {isPremium ? (
+        <a 
+          href="/premium" 
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold tracking-wide shadow-sm transition-all"
+        >
+          <span class="text-xs">★</span>
+          <span>PREMIUM</span>
+        </a>
+      ) : (
+        <span class={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${jobTypeColors[job.jobType] ?? 'bg-blue-50 text-blue-700 border-blue-100'}`}>
+          {job.jobType}
+        </span>
+      )}
+
+      <!-- Work Mode Pill -->
+      <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-100 text-[11px] text-slate-600 font-medium">
+        <span class={`w-2 h-2 rounded-full shadow-sm ${workModeDot[job.workMode] ?? 'bg-slate-400'}`}></span>
+        {job.workMode}
+      </span>
+    </div>
+
+    <!-- Title & Location Header -->
+    <div class="space-y-1.5">
+      <a href={`/jobs/${slug}`} class="block">
+        <h3 class={`text-base font-bold line-clamp-1 transition-colors duration-200 ${
+          isPremium ? 'text-slate-900 group-hover:text-blue-600' : 'text-slate-900 group-hover:text-blue-600'
+        }`}>
+          {job.title}
+        </h3>
+      </a>
+
+      <!-- Location Link -->
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        </svg>
+        <a href={`/jobs/location/${slugify(job.location)}`} class="hover:text-blue-600 hover:underline transition-colors line-clamp-1">
+          {job.location}
+        </a>
+      </div>
+    </div>
+
+    <!-- Tech Skill Badges -->
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {job.skills.slice(0, 3).map((skill) => (
+        <a
+          href={`/jobs/skill/${slugify(skill)}`}
+          class={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-all ${
+            isPremium
+              ? 'bg-blue-100/70 text-blue-700 hover:bg-blue-600 hover:text-white'
+              : 'bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600'
+          }`}
+        >
+          {skill}
+        </a>
+      ))}
+      {job.skills.length > 3 && (
+        <span class="px-2 py-1 bg-slate-50 text-slate-400 text-[11px] font-medium rounded-md border border-slate-100">
+          +{job.skills.length - 3}
+        </span>
+      )}
+    </div>
+
+    <!-- Salary Display -->
+    <div class="pt-2">
+      <span class="inline-block text-xs font-bold text-slate-800 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200/60">
+        {job.salary.label}
+      </span>
+    </div>
+  </div>
+
+  <!-- Card Footer: Company Meta & Dynamic Avatar -->
+  <div class={`mt-5 pt-4 flex items-center justify-between border-t ${
+    isPremium ? 'border-blue-100/80' : 'border-slate-100'
+  }`}>
+    <div class="truncate pr-2">
+      <p class={`text-[10px] font-bold uppercase tracking-wider ${
+        isPremium ? 'text-blue-500' : 'text-slate-400'
+      }`}>
+        {isPremium ? 'Featured Role' : 'Company'}
+      </p>
+      <p class="text-xs font-bold text-slate-800 truncate mt-0.5">{companyLabel}</p>
+    </div>
+
+    <div
+      class="w-9 h-9 rounded-xl text-white flex items-center justify-center font-extrabold text-sm shadow-md shrink-0 ring-2 ring-white"
+      style={avatarStyle}
+    >
+      {avatarLetter}
+    </div>
+  </div>
+</div>

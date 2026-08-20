@@ -1,0 +1,22 @@
+{
+    "applyUrl":  "https://www.phonepe.com/careers/",
+    "experience":  "3-5 years",
+    "jobType":  "Full-time",
+    "type":  "normal",
+    "skills":  [
+                   "SQL",
+                   "dbt",
+                   "Python",
+                   "BigQuery"
+               ],
+    "salary":  {
+                   "label":  "₹14L – ₹24L",
+                   "currency":  "INR",
+                   "min":  1400000,
+                   "max":  2400000
+               },
+    "workMode":  "Remote",
+    "company":  "PhonePe",
+    "location":  "Bengaluru, Karnataka",
+    "title":  "Analytics Engineer"
+}
